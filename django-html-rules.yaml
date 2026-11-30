@@ -1,0 +1,40 @@
+rules:
+  - id: django-template-unescaped-safe-filter
+    languages: [generic]
+    paths:
+      include:
+        - "*.html"
+    severity: WARNING
+    message: "Unescaped '|safe' filter used in Django template. Ensure input is sanitized to prevent XSS."
+    pattern-regex: '\{\{[^}]*\|\s*safe\s*\}\}'
+
+  - id: django-template-autoescape-off
+    languages: [generic]
+    paths:
+      include:
+        - "*.html"
+    severity: WARNING
+    message: "Autoescaping disabled via '{% autoescape off %}'. This can introduce XSS vulnerabilities."
+    pattern-regex: '\{%\s*autoescape\s+off\s*%\}'
+
+  - id: django-post-form-missing-csrf
+    languages: [html]
+    severity: ERROR
+    message: "HTML POST form may be missing '{% csrf_token %}'."
+    patterns:
+      - pattern: <form ... method="post" ...> ... </form>
+      - pattern-not: <form ...> ... {% csrf_token %} ... </form>
+
+  - id: html-script-src-http
+    languages: [html]
+    severity: WARNING
+    message: "External script loaded over insecure HTTP instead of HTTPS."
+    pattern: <script ... src="http://..." ...></script>
+
+  - id: html-target-blank-noopener
+    languages: [html]
+    severity: INFO
+    message: "Link with target='_blank' should include rel='noopener noreferrer' to prevent tabnabbing."
+    patterns:
+      - pattern: <a ... target="_blank" ...>...</a>
+      - pattern-not: <a ... rel="..." ...>...</a>

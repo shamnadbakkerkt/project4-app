@@ -1,0 +1,5 @@
+__pycache__
+*.pyc
+security-reports
+django-html-rules.yaml
+.git
